@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>MC Evo Theme Bridge</title></head>
+<body>
+<script>
+/*
+ * MC Evo 在线主题桥接页：
+ * 仅用于主题静态站点未配置 CORS 时，在同源页面内读取主题列表与主题 JSON，
+ * 再通过 postMessage 把纯 JSON 数据返回给面板。只允许 themes/index.json 与 themes/<id>.json。
+ * 使用相对路径读取，兼容 GitHub Pages 项目子路径部署。
+ */
+(function(){
+  'use strict';
+  var INDEX_PATH='themes/index.json';
+  var FILE_RE=/^themes\/[a-z0-9][a-z0-9-]{1,48}\.json$/;
+  window.addEventListener('message',function(ev){
+    var d=ev.data;
+    if(!d||d.type!=='mc3-theme-fetch'||typeof d.id!=='string'||typeof d.path!=='string')return;
+    var path=d.path;
+    if(path!==INDEX_PATH&&!FILE_RE.test(path)){
+      window.parent.postMessage({type:'mc3-theme-result',id:d.id,ok:false,error:'路径不在主题允许列表内'},'*');
+      return;
+    }
+    fetch(path+'?ts='+Date.now(),{cache:'no-store',credentials:'omit'}).then(function(res){
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      return res.json();
+    }).then(function(data){
+      window.parent.postMessage({type:'mc3-theme-result',id:d.id,ok:true,data:data},'*');
+    }).catch(function(err){
+      window.parent.postMessage({type:'mc3-theme-result',id:d.id,ok:false,error:String((err&&err.message)||err||'主题读取失败')},'*');
+    });
+  });
+  window.parent.postMessage({type:'mc3-theme-bridge-ready'},'*');
+})();
+</script>
+</body>
+</html>
