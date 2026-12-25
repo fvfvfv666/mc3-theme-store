@@ -1,0 +1,24 @@
+{
+  "id": "sand-light",
+  "name": "暖阳浅色",
+  "author": "MC Evo",
+  "description": "暖米白纸感界面与陶土橙强调色，白天阅读更柔和。",
+  "version": 1,
+  "dark": false,
+  "tokens": {
+    "--bg": "#f6f1e7",
+    "--paper": "#fffdf8",
+    "--soft": "#f0e4d0",
+    "--card-2": "#fbf6ec",
+    "--ink": "#2b2118",
+    "--muted": "#7a6a5b",
+    "--line": "#e5d8c5",
+    "--accent": "#b55a2c",
+    "--accent-2": "#2f7f78",
+    "--ok": "#2a8a55",
+    "--warn": "#c0392b",
+    "--hero-a": "#f4e6cf",
+    "--hero-b": "#e9c9a0",
+    "--hero-c": "#f7efe1"
+  }
+}

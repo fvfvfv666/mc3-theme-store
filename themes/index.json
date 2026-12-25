@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "updated": "2026-12-25",
+  "themes": [
+    {
+      "id": "aurora-night",
+      "name": "极光暗夜",
+      "author": "MC Evo",
+      "description": "深青底色搭配极光绿与冷蓝，适合夜间长时间使用。",
+      "version": 1,
+      "dark": true,
+      "file": "aurora-night.json",
+      "preview": { "bg": "#08141c", "paper": "#10242f", "accent": "#4be0c0", "ink": "#e9f5f4" }
+    },
+    {
+      "id": "sand-light",
+      "name": "暖阳浅色",
+      "author": "MC Evo",
+      "description": "暖米白纸感界面与陶土橙强调色，白天阅读更柔和。",
+      "version": 1,
+      "dark": false,
+      "file": "sand-light.json",
+      "preview": { "bg": "#f6f1e7", "paper": "#fffdf8", "accent": "#b55a2c", "ink": "#2b2118" }
+    },
+    {
+      "id": "cyber-neon",
+      "name": "赛博霓虹",
+      "author": "MC Evo",
+      "description": "深紫背景配霓虹粉与电光青，风格鲜明。",
+      "version": 1,
+      "dark": true,
+      "file": "cyber-neon.json",
+      "preview": { "bg": "#0b0716", "paper": "#151022", "accent": "#ff4fd8", "ink": "#f4eaff" }
+    },
+    {
+      "id": "forest-fog",
+      "name": "森林薄雾",
+      "author": "MC Evo",
+      "description": "低饱和墨绿与浅苔绿，安静耐看。",
+      "version": 1,
+      "dark": true,
+      "file": "forest-fog.json",
+      "preview": { "bg": "#0c1511", "paper": "#14231b", "accent": "#7be495", "ink": "#e8f4ec" }
+    },
+    {
+      "id": "sea-salt-blue",
+      "name": "海盐蓝",
+      "author": "MC Evo",
+      "description": "清爽浅蓝界面与深海蓝强调色，干净明亮。",
+      "version": 1,
+      "dark": false,
+      "file": "sea-salt-blue.json",
+      "preview": { "bg": "#eef4fb", "paper": "#ffffff", "accent": "#1f6feb", "ink": "#16283f" }
+    },
+    {
+      "id": "winxp-luna",
+      "name": "Windows XP Luna",
+      "author": "MC Evo",
+      "description": "经典 Windows XP Luna 蓝天配色、Tahoma 字体与立体按钮风格。",
+      "version": 1,
+      "dark": false,
+      "style": "winxp",
+      "file": "winxp-luna.json",
+      "preview": { "bg": "#dbe7f5", "paper": "#ece9d8", "accent": "#0054e3", "ink": "#17202a" }
+    },
+    {
+      "id": "macos-sonoma",
+      "name": "Apple macOS Sonoma",
+      "author": "MC Evo",
+      "description": "Apple macOS Sonoma 浅色风格：银灰桌面底色、纯白圆角卡片、系统蓝强调色、系统字体与柔和阴影；macOS 风格预设提供交通灯窗口、Aqua 按钮、圆角应用图标、毛玻璃 Dock、分段控件与拨动开关。",
+      "version": 2,
+      "dark": false,
+      "style": "macos",
+      "file": "macos-sonoma.json",
+      "preview": { "bg": "#f5f5f7", "paper": "#ffffff", "accent": "#007aff", "ink": "#1d1d1f" }
+    },
+    {
+      "id": "aurora-glass",
+      "name": "极光玻璃 Liquid Aurora",
+      "author": "MC Evo",
+      "description": "演示 2.2.0 远端组合风格：交通灯窗口 + 玻璃按钮 + 玻璃卡片 + 渐变应用图标 + 分段标签 + 拨动开关 + 悬浮玻璃 Dock。",
+      "version": 1,
+      "schemaVersion": 3,
+      "dark": false,
+      "stylekit": {
+        "window": "traffic",
+        "button": "aqua",
+        "card": "glass",
+        "icon": "app",
+        "tabs": "segmented",
+        "switch": "ios",
+        "nav": "dock"
+      },
+      "file": "aurora-glass.json",
+      "preview": { "bg": "#eaf2ff", "paper": "#ffffff", "accent": "#2f7bff", "ink": "#14213d" }
+    },
+    {
+      "id": "strawberry-milk",
+      "name": "草莓奶糖 Strawberry Milk",
+      "author": "MC Evo",
+      "description": "可爱草莓牛奶风：奶油白底、莓果粉与蜜桃橙渐变、圆形糖果图标、高光玻璃按钮、草莓奶昔玻璃卡片、胶囊标签、薄荷绿拨动开关与胖乎乎悬浮 Dock。",
+      "version": 1,
+      "schemaVersion": 3,
+      "dark": false,
+      "stylekit": {
+        "window": "traffic",
+        "button": "aqua",
+        "card": "glass",
+        "icon": "app",
+        "tabs": "pill",
+        "switch": "ios",
+        "nav": "dock"
+      },
+      "file": "strawberry-milk.json",
+      "preview": { "bg": "#fff5f8", "paper": "#ffffff", "accent": "#cf3167", "ink": "#4a2b3b" }
+    }
+  ]
+}

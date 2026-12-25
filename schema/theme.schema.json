@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fvfvfv666.github.io/mc3-theme-store/schema/theme.schema.json",
+  "title": "MC3 Theme Package",
+  "description": "MC Evo 2.2.0 在线主题包格式：受控设计令牌、整套风格预设与 stylekit 组合风格维度。",
+  "type": "object",
+  "required": ["id", "name", "author", "version", "dark", "tokens"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 60 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "description": { "type": "string", "maxLength": 160 },
+    "version": { "type": "integer", "minimum": 1, "maximum": 99999 },
+    "dark": { "type": "boolean" },
+    "style": { "type": "string", "enum": ["winxp", "macos"] },
+    "stylekit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "window": { "type": "string", "enum": ["none", "traffic", "classic"] },
+        "button": { "type": "string", "enum": ["flat", "aqua", "bevel"] },
+        "card": { "type": "string", "enum": ["solid", "glass", "outline"] },
+        "icon": { "type": "string", "enum": ["none", "tile", "app"] },
+        "tabs": { "type": "string", "enum": ["underline", "pill", "segmented"] },
+        "switch": { "type": "string", "enum": ["square", "ios"] },
+        "nav": { "type": "string", "enum": ["dock", "bar", "classic"] }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "--bg", "--paper", "--soft", "--card-2", "--ink", "--muted", "--line", "--accent", "--accent-2", "--ok", "--warn",
+        "--hero-a", "--hero-b", "--hero-c"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "--bg": { "$ref": "#/$defs/color" },
+        "--paper": { "$ref": "#/$defs/color" },
+        "--soft": { "$ref": "#/$defs/color" },
+        "--card-2": { "$ref": "#/$defs/color" },
+        "--ink": { "$ref": "#/$defs/color" },
+        "--muted": { "$ref": "#/$defs/color" },
+        "--line": { "$ref": "#/$defs/color" },
+        "--accent": { "$ref": "#/$defs/color" },
+        "--accent-2": { "$ref": "#/$defs/color" },
+        "--ok": { "$ref": "#/$defs/color" },
+        "--warn": { "$ref": "#/$defs/color" },
+        "--hero-a": { "$ref": "#/$defs/color" },
+        "--hero-b": { "$ref": "#/$defs/color" },
+        "--hero-c": { "$ref": "#/$defs/color" },
+        "--btn-bg": { "$ref": "#/$defs/color" },
+        "--btn-bg-2": { "$ref": "#/$defs/color" },
+        "--btn-ink": { "$ref": "#/$defs/color" },
+        "--btn-border": { "$ref": "#/$defs/color" },
+        "--primary-bg": { "$ref": "#/$defs/color" },
+        "--primary-bg-2": { "$ref": "#/$defs/color" },
+        "--primary-ink": { "$ref": "#/$defs/color" },
+        "--primary-border": { "$ref": "#/$defs/color" },
+        "--input-bg": { "$ref": "#/$defs/color" },
+        "--input-border": { "$ref": "#/$defs/color" },
+        "--sidebar-bg": { "$ref": "#/$defs/color" },
+        "--sidebar-ink": { "$ref": "#/$defs/color" },
+        "--code-bg": { "$ref": "#/$defs/color" },
+        "--code-ink": { "$ref": "#/$defs/color" },
+        "--radius-control": { "$ref": "#/$defs/radius" },
+        "--radius-card": { "$ref": "#/$defs/radius" },
+        "--radius-modal": { "$ref": "#/$defs/radius" },
+        "--font-ui": { "type": "string", "enum": ["system", "tahoma", "serif", "mono"] },
+        "--shadow-level": { "type": "string", "enum": ["none", "soft", "strong", "raised"] },
+        "--glass-blur": { "$ref": "#/$defs/px48" },
+        "--glass-opacity": { "oneOf": [{ "type": "number", "minimum": 0.2, "maximum": 1 }, { "type": "string", "pattern": "^(?:0\\.[2-9]\\d?|1(?:\\.0{1,2})?)$" }] },
+        "--btn-border-width": { "$ref": "#/$defs/px6" },
+        "--brand-icon-shape": { "type": "string", "enum": ["app", "circle", "square"] },
+        "--dock-radius": { "$ref": "#/$defs/px48" },
+        "--card-angle": { "type": "string", "pattern": "^(?:0|[1-9]\\d{0,2})deg$" }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" },
+    "radius": { "type": "string", "pattern": "^(?:0|[1-9]\\d{0,1})(?:\\.\\d{1,2})?px$" },
+    "px48": { "type": "string", "pattern": "^(?:0|[1-9]\\d{0,1})(?:\\.\\d{1,2})?px$" },
+    "px6": { "type": "string", "pattern": "^(?:0|[1-9](?:\\.\\d{1,2})?)px$" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "aurora-night",
+  "name": "极光暗夜",
+  "author": "MC Evo",
+  "description": "深青底色搭配极光绿与冷蓝，适合夜间长时间使用。",
+  "version": 1,
+  "dark": true,
+  "tokens": {
+    "--bg": "#08141c",
+    "--paper": "#10242f",
+    "--soft": "#173845",
+    "--card-2": "#132b37",
+    "--ink": "#e9f5f4",
+    "--muted": "#9bb9bc",
+    "--line": "#244653",
+    "--accent": "#4be0c0",
+    "--accent-2": "#7fa8ff",
+    "--ok": "#45d99b",
+    "--warn": "#ff8c8c",
+    "--hero-a": "#071820",
+    "--hero-b": "#0f3340",
+    "--hero-c": "#114a47"
+  }
+}

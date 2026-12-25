@@ -1,0 +1,24 @@
+{
+  "id": "forest-fog",
+  "name": "森林薄雾",
+  "author": "MC Evo",
+  "description": "低饱和墨绿与浅苔绿，安静耐看。",
+  "version": 1,
+  "dark": true,
+  "tokens": {
+    "--bg": "#0c1511",
+    "--paper": "#14231b",
+    "--soft": "#1e3a2c",
+    "--card-2": "#192b21",
+    "--ink": "#e8f4ec",
+    "--muted": "#9eb9aa",
+    "--line": "#294536",
+    "--accent": "#7be495",
+    "--accent-2": "#f0c674",
+    "--ok": "#6fe3a1",
+    "--warn": "#ff9b8a",
+    "--hero-a": "#0b1812",
+    "--hero-b": "#193a2b",
+    "--hero-c": "#224d3a"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "sea-salt-blue",
+  "name": "海盐蓝",
+  "author": "MC Evo",
+  "description": "清爽浅蓝界面与深海蓝强调色，干净明亮。",
+  "version": 1,
+  "dark": false,
+  "tokens": {
+    "--bg": "#eef4fb",
+    "--paper": "#ffffff",
+    "--soft": "#dce9fb",
+    "--card-2": "#f6f9fe",
+    "--ink": "#16283f",
+    "--muted": "#5d7591",
+    "--line": "#d3e0ef",
+    "--accent": "#1f6feb",
+    "--accent-2": "#00a6a6",
+    "--ok": "#158a5b",
+    "--warn": "#c2410c",
+    "--hero-a": "#e3eefb",
+    "--hero-b": "#c8e0fb",
+    "--hero-c": "#eef6ff"
+  }
+}

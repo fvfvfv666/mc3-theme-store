@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MC3 主题商店</title>
+<style>
+:root{--bg:#fbf7f4;--paper:#fffdfb;--soft:#fff1e8;--ink:#31211f;--muted:#7c635e;--line:#f0ded4;--accent:#e0604f;--accent-2:#ff9e7a;--ok:#2f9e77}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1618;--paper:#251e21;--soft:#2f2428;--ink:#f7ece8;--muted:#bfa8a2;--line:#3c2e33;--accent:#ff8a73;--accent-2:#ffb38a;--ok:#69d3a8}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 92% -8%,rgba(255,158,122,.26),transparent 60%),radial-gradient(700px 420px at -5% 18%,rgba(224,96,79,.15),transparent 58%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:38px 20px 60px}
+header.hero{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.5px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:700px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:600;text-decoration:none!important;box-shadow:0 8px 20px rgba(224,96,79,.25)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 22px}
+.toolbar input{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;outline:none}
+.toolbar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(60,35,30,.07);display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(60,35,30,.12)}
+.preview{height:96px;display:flex;align-items:flex-end;gap:8px;padding:14px;position:relative}
+.preview i{display:block;height:26px;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.preview .p1{width:58px}.preview .p2{width:34px}.preview .p3{width:22px;border-radius:50%}
+.preview em{position:absolute;right:12px;top:12px;font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.82);color:#332;backdrop-filter:blur(8px)}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.title h2{margin:0;font-size:17px;line-height:1.35}
+.ver{font-size:11px;color:var(--muted);white-space:nowrap}
+.author{font-size:12px;color:var(--muted)}
+.desc{font-size:13px;color:var(--muted);margin:0;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600}
+.tag.gray{background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--muted)}
+.cardFoot{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.cardFoot a{font-size:12px;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 20px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.error{color:#c0392b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>MC3 主题商店</h1>
+      <p class="sub">纯 JSON 安全主题库：配色、材质令牌、内置整套预设与 <strong>stylekit</strong> 组合风格。挑一套喜欢的，复制列表地址到 MC3 面板即可使用。</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="./themes/index.json" target="_blank" rel="noopener">目录地址 JSON</a>
+      <a class="btn ghost" href="./theme-design-spec.md" download="MC3_主题设计规范.md">下载主题设计规范</a>
+      <a class="btn ghost" href="https://github.com/fvfvfv666/mc3-theme-store" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </header>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索主题名称、作者、描述或风格标签…" autocomplete="off">
+    <span class="count" id="count">正在读取主题列表…</span>
+  </div>
+  <main class="grid" id="grid"><div class="empty">正在加载 themes/index.json …</div></main>
+  <footer>
+    <span>在线目录：<code>./themes/index.json</code> · 规范版本 2.2.0</span>
+    <span>只接受受控令牌与枚举，不执行任何远程 CSS / HTML / 脚本。</span>
+  </footer>
+</div>
+<script>
+// 渲染主题商店：读取 themes/index.json，展示预览色、风格标签、下载主题 JSON
+async function loadCatalog(){
+  const grid=document.getElementById('grid'),count=document.getElementById('count'),q=document.getElementById('q')
+  let list=[]
+  try{
+    const r=await fetch('./themes/index.json',{cache:'no-store'})
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const data=await r.json()
+    list=Array.isArray(data.themes)?data.themes:[]
+  }catch(e){
+    grid.innerHTML='<div class="empty error">读取 themes/index.json 失败：'+String(e.message||e)+'</div>'
+    count.textContent='0 套主题'
+    return
+  }
+  // 风格 ID 转中文标签
+  function styleTags(t){
+    const tags=[]
+    if(t.style==='winxp')tags.push('XP 风格')
+    if(t.style==='macos')tags.push('macOS 风格')
+    const kit=t.stylekit&&typeof t.stylekit==='object'?t.stylekit:null
+    if(kit)for(const [k,v] of Object.entries(kit))tags.push(k+'='+v)
+    if(t.dark)tags.push('深色')
+    else tags.push('浅色')
+    return tags
+  }
+  // 根据搜索词过滤主题
+  function matches(t,term){
+    if(!term)return true
+    const hay=[t.id,t.name,t.author,t.description||'',t.style||'',JSON.stringify(t.stylekit||{})].join(' ').toLowerCase()
+    return hay.includes(term)
+  }
+  // 根据搜索词重绘卡片
+  function render(term){
+    const items=list.filter(t=>matches(t,term))
+    count.textContent=items.length+' / '+list.length+' 套主题'
+    if(!items.length){grid.innerHTML='<div class="empty">没有匹配的主题，试试别的关键词～</div>';return}
+    grid.replaceChildren(...items.map(t=>{
+      const p=t.preview||{bg:'#eee',paper:'#fff',accent:'#666',ink:'#222'}
+      const card=document.createElement('article');card.className='card'
+      const prev=document.createElement('div');prev.className='preview'
+      prev.style.background='linear-gradient(135deg,'+p.bg+' 0%,'+p.paper+' 70%,'+p.bg+' 100%)'
+      prev.style.borderBottom='1px solid '+p.bg
+      for(const [cls,color] of [['p1',p.accent],['p2',p.ink],['p3',p.paper]]){const s=document.createElement('i');s.className=cls;s.style.background=color;prev.append(s)}
+      const mode=document.createElement('em');mode.textContent=t.dark?'深色':'浅色';prev.append(mode)
+      const body=document.createElement('div');body.className='body'
+      const title=document.createElement('div');title.className='title'
+      const h=document.createElement('h2');h.textContent=t.name||t.id
+      const ver=document.createElement('span');ver.className='ver';ver.textContent='v'+(t.version||1);title.append(h,ver)
+      const author=document.createElement('div');author.className='author';author.textContent='作者：'+(t.author||'匿名')
+      const desc=document.createElement('p');desc.className='desc';desc.textContent=t.description||'暂无描述'
+      const tags=document.createElement('div');tags.className='tags'
+      for(const text of styleTags(t)){const tag=document.createElement('span');tag.className='tag'+(text==='深色'||text==='浅色'?' gray':'');tag.textContent=text;tags.append(tag)}
+      const foot=document.createElement('div');foot.className='cardFoot'
+      const dl=document.createElement('a');dl.href='./themes/'+t.file;dl.target='_blank';dl.rel='noopener';dl.textContent='下载主题包 JSON';dl.download=t.file||'theme.json'
+      const copy=document.createElement('a');copy.href='./themes/index.json';copy.target='_blank';copy.rel='noopener';copy.textContent='浏览目录'
+      foot.append(dl,copy)
+      body.append(title,author,desc,tags,foot)
+      card.append(prev,body)
+      return card
+    }))
+  }
+  render('')
+  q.addEventListener('input',()=>render(q.value.trim().toLowerCase()))
+}
+loadCatalog()
+</script>
+</body>
+</html>

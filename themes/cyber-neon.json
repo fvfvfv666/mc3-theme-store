@@ -1,0 +1,24 @@
+{
+  "id": "cyber-neon",
+  "name": "赛博霓虹",
+  "author": "MC Evo",
+  "description": "深紫背景配霓虹粉与电光青，风格鲜明。",
+  "version": 1,
+  "dark": true,
+  "tokens": {
+    "--bg": "#0b0716",
+    "--paper": "#151022",
+    "--soft": "#24173d",
+    "--card-2": "#1a122c",
+    "--ink": "#f4eaff",
+    "--muted": "#a693c4",
+    "--line": "#34245a",
+    "--accent": "#ff4fd8",
+    "--accent-2": "#5de4ff",
+    "--ok": "#57f0b0",
+    "--warn": "#ff7b8a",
+    "--hero-a": "#120a24",
+    "--hero-b": "#2a1348",
+    "--hero-c": "#162a52"
+  }
+}

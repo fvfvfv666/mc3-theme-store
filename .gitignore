@@ -1,0 +1,6 @@
+# 本地凭据与系统文件不入库
+.github.env
+.env
+node_modules/
+.DS_Store
+Thumbs.db
